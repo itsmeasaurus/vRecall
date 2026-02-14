@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#4A90E2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="vRecall">
+  <meta name="description" content="Learn vocabulary through spaced repetition notifications">
+
+  <title>vRecall - Vocabulary Learning</title>
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="/manifest.json">
+
+  <!-- iOS Icons -->
+  <link rel="apple-touch-icon" href="/icons/icon-152.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-96.png">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <h1 class="app-title">vRecall</h1>
+      <button class="btn-icon" id="settingsBtn" aria-label="Settings">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <!-- Notification Test Section -->
+      <section class="notification-test-section" id="notificationTestSection">
+        <div class="notification-status" id="notificationStatus">
+          <div class="status-icon" id="statusIcon">⚠️</div>
+          <div class="status-text">
+            <h3 id="statusTitle">Checking notifications...</h3>
+            <p id="statusMessage">Please wait</p>
+          </div>
+        </div>
+        <button class="btn-secondary" id="testNotificationBtn" style="width: 100%; margin-top: 12px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          Test Notification
+        </button>
+      </section>
+
+      <!-- Word Input Section -->
+      <section class="input-section">
+        <div class="input-wrapper">
+          <input
+            type="text"
+            id="wordInput"
+            class="word-input"
+            placeholder="Enter a word..."
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+          >
+          <button class="btn-primary" id="pushWordBtn">
+            <span>Push Word</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <polyline points="19 12 12 19 5 12"></polyline>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Word Preview (shown after API fetch) -->
+      <section class="preview-section hidden" id="previewSection">
+        <div class="preview-card">
+          <div class="preview-header">
+            <h2 class="preview-word" id="previewWord"></h2>
+            <span class="preview-pos" id="previewPos"></span>
+          </div>
+          <p class="preview-definition" id="previewDefinition"></p>
+          <div class="preview-example" id="previewExample">
+            <span class="example-label">Example:</span>
+            <span class="example-text" id="previewExampleText"></span>
+          </div>
+          <div class="preview-actions">
+            <button class="btn-secondary" id="cancelWordBtn">Cancel</button>
+            <button class="btn-primary" id="saveWordBtn">Save & Schedule</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Loading State -->
+      <section class="loading-section hidden" id="loadingSection">
+        <div class="loader"></div>
+        <p>Looking up definition...</p>
+      </section>
+
+      <!-- Error State -->
+      <section class="error-section hidden" id="errorSection">
+        <div class="error-card">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <h3 id="errorTitle">Word Not Found</h3>
+          <p id="errorMessage">Would you like to add a custom definition?</p>
+          <div class="error-actions">
+            <button class="btn-secondary" id="cancelErrorBtn">Cancel</button>
+            <button class="btn-primary" id="customDefBtn">Add Custom</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Custom Definition Modal -->
+      <section class="modal hidden" id="customDefModal">
+        <div class="modal-content">
+          <h3>Add Custom Definition</h3>
+          <div class="form-group">
+            <label for="customWord">Word</label>
+            <input type="text" id="customWord" class="form-input" readonly>
+          </div>
+          <div class="form-group">
+            <label for="customDefinition">Definition</label>
+            <textarea id="customDefinition" class="form-textarea" rows="3" placeholder="Enter the definition..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="customExample">Example (optional)</label>
+            <input type="text" id="customExample" class="form-input" placeholder="Enter an example sentence...">
+          </div>
+          <div class="modal-actions">
+            <button class="btn-secondary" id="cancelCustomBtn">Cancel</button>
+            <button class="btn-primary" id="saveCustomBtn">Save</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vocabulary List Section -->
+      <section class="vocabulary-section">
+        <div class="section-header">
+          <h2>Your Vocabulary</h2>
+          <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="active">Active</button>
+            <button class="filter-tab" data-filter="mastered">Mastered</button>
+            <button class="filter-tab" data-filter="all">All</button>
+          </div>
+        </div>
+        <div class="vocabulary-list" id="vocabularyList">
+          <!-- Words will be dynamically inserted here -->
+        </div>
+        <div class="empty-state hidden" id="emptyState">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#4A90E2" stroke-width="1.5">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <h3>No words yet</h3>
+          <p>Add your first word to start learning!</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Word Detail Modal -->
+    <section class="modal hidden" id="wordDetailModal">
+      <div class="modal-content modal-large">
+        <div class="modal-header">
+          <h2 id="detailWord"></h2>
+          <button class="btn-icon modal-close" id="closeDetailBtn" aria-label="Close">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="detail-content">
+          <div class="detail-meta">
+            <span class="detail-pos" id="detailPos"></span>
+            <span class="detail-status" id="detailStatus"></span>
+          </div>
+          <p class="detail-definition" id="detailDefinition"></p>
+          <div class="detail-examples" id="detailExamples"></div>
+          <div class="detail-stats">
+            <div class="stat-item">
+              <span class="stat-label">Reviews</span>
+              <span class="stat-value" id="detailReviewCount">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Next Review</span>
+              <span class="stat-value" id="detailNextReview">-</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Added</span>
+              <span class="stat-value" id="detailAddedAt">-</span>
+            </div>
+          </div>
+        </div>
+        <div class="detail-actions">
+          <button class="btn-danger" id="deleteWordBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+            Delete
+          </button>
+          <button class="btn-secondary" id="reviewNowBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            Review Now
+          </button>
+          <button class="btn-primary" id="markMasteredBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span id="masteredBtnText">Mark Mastered</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings Modal -->
+    <section class="modal hidden" id="settingsModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Settings</h2>
+          <button class="btn-icon modal-close" id="closeSettingsBtn" aria-label="Close">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="settings-content">
+          <div class="setting-item">
+            <div class="setting-info">
+              <span class="setting-label">Notifications</span>
+              <span class="setting-desc">Enable vocabulary review notifications</span>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="notificationsToggle">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="setting-item">
+            <div class="setting-info">
+              <span class="setting-label">Daily Limit</span>
+              <span class="setting-desc">Maximum notifications per day</span>
+            </div>
+            <select id="dailyLimitSelect" class="form-select">
+              <option value="3">3</option>
+              <option value="5" selected>5</option>
+              <option value="10">10</option>
+              <option value="15">15</option>
+              <option value="20">20</option>
+            </select>
+          </div>
+          <div class="setting-item">
+            <div class="setting-info">
+              <span class="setting-label">Quiet Hours</span>
+              <span class="setting-desc">No notifications during these hours</span>
+            </div>
+            <div class="time-range">
+              <input type="time" id="quietStart" class="form-input time-input" value="22:00">
+              <span>to</span>
+              <input type="time" id="quietEnd" class="form-input time-input" value="07:00">
+            </div>
+          </div>
+          <div class="setting-item">
+            <div class="setting-info">
+              <span class="setting-label">Theme</span>
+              <span class="setting-desc">App appearance</span>
+            </div>
+            <select id="themeSelect" class="form-select">
+              <option value="dark" selected>Dark</option>
+              <option value="light">Light</option>
+            </select>
+          </div>
+        </div>
+        <div class="settings-footer">
+          <div class="app-info">
+            <span>vRecall v1.0.0</span>
+            <span class="word-count" id="totalWordCount">0 words</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div class="toast hidden" id="toast">
+      <span class="toast-message" id="toastMessage"></span>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/js/db.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/notifications.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

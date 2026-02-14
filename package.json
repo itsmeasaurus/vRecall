@@ -1,0 +1,21 @@
+{
+  "name": "vrecall",
+  "version": "1.0.0",
+  "description": "Learn vocabulary through spaced repetition notifications",
+  "scripts": {
+    "start": "npx serve . -l 3000",
+    "dev": "npx serve . -l 3000"
+  },
+  "keywords": [
+    "vocabulary",
+    "learning",
+    "pwa",
+    "spaced-repetition"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "canvas": "^3.2.0",
+    "serve": "^14.2.0"
+  }
+}
